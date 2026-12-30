@@ -1,0 +1,18 @@
+#!name = 中国移动签到
+#!desc = 每天08:05自动签到+领累计奖励；首次使用请开MitM并进中国移动App签到页一次抓登录状态。QX脚本转Loon，经兼容层适配，未改源脚本逻辑。注意：下方 script 地址需替换为 cmcc_sign_loon.js 上传后的直链。
+#!author = TG@ZenMoFiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-25
+
+[Script]
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动签到", timeout=300
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动签到抓取", timeout=60
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动签到抓取", timeout=60
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动登录抓取", requires_body=true, timeout=60
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动登录抓取", requires_body=true, timeout=60
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动自动登录抓取", requires_body=true, timeout=60
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/QuinnTangO/cmcc-loon/main/cmcc_sign_loon.js") with tag="中国移动自动登录抓取", requires_body=true, timeout=60
+
+[Mitm]
+hostname = wx.10086.cn, client.app.coc.10086.cn
