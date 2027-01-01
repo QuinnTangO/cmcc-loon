@@ -10,4 +10,4 @@ include-tun = 10.7.0.1/32
 ipv6-vif = off
 
 [Rule]
-IP-CIDR,10.7.0.1/32,Tailscale,no-resolve
+IP-CIDR,10.7.0.1/32,tailscale,no-resolve
